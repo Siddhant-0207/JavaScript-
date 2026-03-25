@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock paper scissors</title>
+  </head>
+  <body>
+    <p>Rock Paper Scissor</p>
+    <button
+      onclick="
+        playGame('Rock');
+        ">
+      Rock
+    </button>
+
+    <button
+      onclick="
+        playGame('Paper');
+        ">
+      Paper
+    </button>
+
+    <button
+      onclick="
+      playGame('Scissor');
+        ">
+      Scissor
+    </button>
+
+    <script>
+
+        // computing computer move 
+        function pickComputerMove() {
+        const randomVariable = Math.random();
+        let computerMove = "";
+
+        if (randomVariable >= 0 && randomVariable < 1 / 3) {
+          computerMove = "Rock";
+        } else if (randomVariable >= 1 / 3 && randomVariable < 2 / 3) {
+          computerMove = "Paper";
+        } else if (randomVariable >= 2 / 3 && randomVariable < 1) {
+          computerMove = "Scissor";
+        }
+        return computerMove;
+      }
+
+
+      // taking user move what he pick ;
+        function playGame(playerMove)
+        {
+            const computerMove = pickComputerMove();
+
+            let result = '';
+            if(playerMove === 'Scissor')
+            {
+                    if (computerMove === 'Rock') {
+                result = 'You Win';
+                } else if (computerMove === 'Paper') {
+                result = 'You lose';
+                } else if ((computerMove = 'Scissor')) {
+                result = 'Tie.';
+                } 
+            }
+
+
+            else if (playerMove === 'Rock')
+            {
+                if (computerMove === 'Rock') {
+                result = 'Tie.';
+                } else if (computerMove === 'Paper') {
+                result = 'you lose.';
+                } else if ((computerMove = 'Scissor')) {
+                result = 'You win.';
+                }
+            }
+
+            else if ( playerMove === 'Paper')
+            {
+                if(computerMove==='Rock'){
+                result = 'You Win' ;}
+                else if (computerMove==='Paper'){
+                result = 'Tie.' ;}
+                else if (computerMove='Scissor'){
+                result = 'You lose.'}
+            }
+
+
+            alert(`You picked ${playerMove} . Computer picked ${computerMove}. ${result}`);
+        
+        }
+
+
+
+
+
+      
+    </script>
+  </body>
+</html>
