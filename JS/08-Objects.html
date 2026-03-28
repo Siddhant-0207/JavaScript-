@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oject</title>
+</head>
+<body>
+    <script>
+        /* Objects 
+                let us group multiple values together
+                let us use multiple values together 
+        */
+
+        /*
+    const Employee = {
+        name : 'sidd',
+        age : 21
+    };
+    console.log(Employee);
+    console.log(Employee.name);  // access the object data  
+    console.log(Employee.age);
+
+    Employee.name = 'aman';
+    console.log(Employee);  
+
+
+    // add an you property in the object 
+    Employee.newProperty = 2000;
+    console.log(Employee);
+
+
+    // Deleting the property 
+    delete Employee.newProperty;
+    console.log(Employee);
+
+    */
+
+
+
+    const product = {
+        name : 'shirt' ,
+        // objects under objects
+        rating : { 
+            star : 4.5,
+            count : 87 
+        },
+
+        fun : function function1()
+        {
+            console.log('hey');
+        }
+    };
+
+    console.log(product.name);  // dot notation -> to access the object property
+    console.log(product['name']) // bracket notation -> to access the object propery 
+
+    // Bracket notaiton let us use the property that don't work on dot notation example " console.log(product.delivery-time) "
+    //this will show error because javascript thought it is a mins (-) sign and it will subtract it so we use Bracket notation ;
+
+
+    console.log(product['delivery-time'])  // output -> undefine because we not define delivery-time ;
+
+    // Accessing the object under object;
+    console.log(product.rating.star);
+    //Accessing the object under fucntion;
+    //call  object.property
+    product.fun();
+
+
+// Built in Object 
+
+// Javascript code to JSON
+console.log(JSON.stringify(product));
+
+
+// JSON to javascript
+//JSON.parse();
+const jsonstring = JSON.stringify(product);
+console.log(JSON.parse(jsonstring));
+
+
+ // 2 built in function is -> localStorage
+ //locaStorage will store the result 
+ // it is different from variable because when we refersh the page the value ar not refesh it will hold the previous value 
+
+ // how we can do that localStorage.setitems('message' , 'vlaue')     -> in the parantisis we have to pass to string one is message and other is value 
+
+ //localStorage only take string 
+//if we pass the object we have to convert through JSON.stringify();
+
+
+
+
+
+
+// Auto boxing 
+ console.log('hello'.length);  // Output -> 5 length of the string 
+ console.log('hello'.toUpperCase) // Output -> HELLO  change the string into upper case 
+
+ // reference javascript create a reference 
+ //objects are references
+ const object1 = {
+    message : 'How are you'
+ };
+
+ const object2 = object1;
+
+
+ object1.message = 'Good Job' ; // change the mesage value to Good job  even its const type  because it will take us to the object 
+ console.log(object1); // Output Good Job
+ console.log(object2); // Output Good Job   jut because we change the message by reference 
+
+
+
+
+ // we can't campare the two object because they will carry different references even if the have same values 
+ const object3 = {
+    message : 'Good Job'
+ };
+ console.log(object3 === object1);  // Output is false    -> because they have different reference even though they have same value      -> it will compare the references 
+ console.log(object1===object2) // Output is true   -> because they have same reference in the memory 
+
+
+
+
+ // Some shortcuts 
+
+ const object4 = {
+    message : 'Good Job',
+    price : 799
+ };
+//const message = object4.message //shortcut of this is below
+const {message , price} = object4 ;  // it is a short cut of above line   //  take out the message property out from the object and save in the variable called message 
+console.log(message);
+console.log(price);
+
+
+
+// Shortand method
+const object5 = {
+    //  message : message , // it will access message value // has a shortcut in below
+    
+    message, // if the property and variable name is same we can use this instend of above 
+
+    //method : function funtion1()     // there is a short of this in below 
+    //{
+    //    console.log('hello mate')
+    //}
+     
+    method() {
+        console.log('hello mate')
+    }
+
+};
+
+    console.log(message);
+    console.log(object5.method());
+
+    </script>
+</body>
+</html>
