@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+   
+</head>
+<body>
+     <button>
+        hello
+    </button>
+
+    <button class="js-2-button"> second button </button>
+
+    <script>
+        // document.querySelector()   // let us get any element from the page and put in inside javascript
+        // DOM  combine JS and HTML togeter .It give JS  full control of the webpage
+
+        console.log(document.querySelector('button').innerHTML);       //select the html element button and the select html 
+
+        console.log(document.querySelector('button').innerHTML = 'changed'); 
+
+       console.log(document.querySelector('.js-2-button'));    // through class attribute we can access 2 button in HTML 
+
+        /*
+        document.body.innerHTML= 'hello';   //change the web site and display string // document is a object body is the property of document again body is the object and innerHTML is the property of body 
+
+
+        document.title = 'good job'; //change the title of the web page to good jab ;
+
+
+        document.body(); // put body element into the javascript 
+
+         
+        */
+
+
+
+
+    </script>
+</body>
+</html>
